@@ -1,8 +1,7 @@
 numpy
-pandas
 scikit-learn
+keras
 matplotlib
-tensorflow
-seal-python
+seaborn
 ucimlrepo
-h5py
+seal

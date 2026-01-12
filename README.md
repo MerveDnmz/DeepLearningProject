@@ -1,47 +1,47 @@
-# SealExample3 Project
-
-## Overview
-The SealExample3 project implements machine learning models using the SEAL library for homomorphic encryption. This ensures data privacy while allowing for model training and evaluation. The project includes implementations of logistic regression and a neural network, both designed to work with encrypted data.
-
-## Project Structure
-```
-SealExample3
-├── src
-│   ├── LogisticRegression_WithSeal.py  # Implements logistic regression with SEAL
-│   ├── NeuralNetwork_WithSeal.py        # Implements a neural network with SEAL
-│   ├── utils
-│   │   ├── encryption.py                 # Utility functions for encryption and decryption
-│   │   └── preprocessing.py              # Utility functions for data preprocessing
-├── data
-│   └── dataset.csv                       # Dataset used for training and testing
-├── models
-│   └── trained_model.h5                  # Trained neural network model
-├── requirements.txt                      # Project dependencies
-├── README.md                             # Project documentation
-└── .gitignore                            # Files to ignore in Git
-```
+# Federated CNN + Encrypted Inference with Microsoft SEAL
 
 ## Installation
-To set up the project, clone the repository and install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Usage
-1. **Data Preparation**: Ensure that the dataset is in the `data` directory and is formatted correctly for machine learning tasks.
-2. **Run Logistic Regression**: Execute the `LogisticRegression_WithSeal.py` script to train and evaluate the logistic regression model using encrypted data.
-3. **Run Neural Network**: Execute the `NeuralNetwork_WithSeal.py` script to train and evaluate the neural network model using encrypted data.
+## Directory Structure
 
-## Features
-- **Homomorphic Encryption**: Utilizes the SEAL library to encrypt data, allowing computations on encrypted data without compromising privacy.
-- **Logistic Regression**: Implements logistic regression for binary classification tasks.
-- **Neural Network**: A neural network implementation for potentially higher accuracy on complex datasets.
+project_root/
+│
+├── data/
+│   └── README.md
+├── models/
+├── notebooks/
+├── src/
+│   └── FHECompatibleCNN.py
+├── requirements.txt
+└── README.md
 
-## Future Work
-- Improve the neural network architecture to achieve higher accuracy (80% or 90%).
-- Explore additional machine learning algorithms and techniques for better performance.
-- Enhance data preprocessing methods to handle various data types and missing values more effectively.
+## Data
 
-## License
-This project is licensed under the MIT License - see the LICENSE file for details.
+The dataset is automatically downloaded using `ucimlrepo`.  
+If you want to use your own data, place it in the `data/` folder and update the code accordingly.
+
+## Training & Inference
+
+To train and evaluate the model, run:
+
+```bash
+python src/FHECompatibleCNN.py
+```
+
+## File Descriptions
+
+- `src/FHECompatibleCNN.py`: Main implementation for federated training and encrypted inference.
+- `requirements.txt`: List of required Python libraries.
+- `data/`: (Optional) Place your own data here.
+- `models/`: (Optional) Saved model weights/checkpoints.
+
+## Hardware Requirements
+
+- Recommended: Modern CPU (Intel/AMD)
+- Optional: GPU for faster Keras training (not required for SEAL)
+- RAM: At least 8GB
+- No special hardware (TPU/GPU) required for SEAL, but training is faster with GPU.
